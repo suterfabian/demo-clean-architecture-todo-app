@@ -5,7 +5,7 @@ using TodoApp.Infrastructure.Data;
 
 namespace TodoApp.Infrastructure.Repositories;
 
-internal class TodoItemRepository : ITodoItemRepository
+public class TodoItemRepository : ITodoItemRepository
 {
     private readonly AppDbContext _appDbContex;
 

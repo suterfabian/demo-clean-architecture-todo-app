@@ -3,7 +3,7 @@ using TodoApp.Domain.Entities;
 
 namespace TodoApp.Application.Services;
 
-internal class TodoItemService : ITodoItemService
+public class TodoItemService : ITodoItemService
 {
     private readonly ITodoItemRepository _todoItemRepository;
 
