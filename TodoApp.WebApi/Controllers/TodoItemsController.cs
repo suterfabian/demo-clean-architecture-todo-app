@@ -34,6 +34,14 @@ public class TodoItemsController : ControllerBase
     }
 
     [HttpPost]
+    /// <summary>
+    /// Erstellt ein neues Todo-Item.
+    /// </summary>
+    /// <param name="todoItem">Das zu erstellende Todo-Item.</param>
+    /// <returns>Das erstellte Objekt mit Location-Header.</returns>
+    [HttpPost]
+    [ProducesResponseType(typeof(TodoItem), StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult> Create(TodoItem todoItem)
     {
         await _todoItemService.AddTodoItemAsync(todoItem);
