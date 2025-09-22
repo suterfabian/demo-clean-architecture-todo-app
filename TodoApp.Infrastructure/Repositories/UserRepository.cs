@@ -30,8 +30,23 @@ public class UserRepository : IUserRepository
         }
     }
 
-    public async Task<IEnumerable<User>> GetAllUsersAsync() =>
-        await _appDbContex.Users.ToListAsync();
+    //public async Task<IEnumerable<User>> GetAllUsersAsync() =>
+    //    await _appDbContex.Users.ToListAsync();
+
+
+
+    public async Task<IEnumerable<User>> GetAllUsersAsync()
+    {
+        //return await _appDbContex.Users.ToListAsync();
+
+        // Eager Loading mit Include
+        var users = await _appDbContex.Users
+            .Include(u => u.TodoLists)
+            .ThenInclude(l => l.Items)
+            .ToListAsync();
+
+        return users;
+    }
 
     public async Task<User?> GetUserByUserIdAsync(int userId) =>
         await _appDbContex.Users.FindAsync(userId);

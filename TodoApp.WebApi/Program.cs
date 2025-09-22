@@ -7,6 +7,8 @@ using TodoApp.WebApi.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var useInMemoryDb = builder.Configuration.GetValue<bool>("UseInMemoryDb");
+
 // Add services to the container.
 
 builder.Services.AddControllers(options =>
@@ -49,5 +51,12 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Seed data. Use this config for in memory database
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    SeedData.Initialize(context);
+}
 
 app.Run();

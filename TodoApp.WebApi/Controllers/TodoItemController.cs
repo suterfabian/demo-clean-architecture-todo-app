@@ -6,11 +6,11 @@ namespace TodoApp.WebApi.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class TodoItemsController : ControllerBase
+public class TodoItemController : ControllerBase
 {
     private readonly ITodoItemService _todoItemService;
 
-    public TodoItemsController(ITodoItemService todoItemService)
+    public TodoItemController(ITodoItemService todoItemService)
     {
         _todoItemService = todoItemService;
     }
@@ -45,7 +45,7 @@ public class TodoItemsController : ControllerBase
     public async Task<ActionResult> Create(TodoItem todoItem)
     {
         await _todoItemService.AddTodoItemAsync(todoItem);
-        return CreatedAtAction(nameof(GetById), new { id = todoItem.TodoItemId, todoItem });
+        return CreatedAtAction(nameof(GetById), new { todoItemId = todoItem.TodoItemId }, todoItem);
     }
 
     [HttpPut("{todoItemId}")]
